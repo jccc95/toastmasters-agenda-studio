@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8c263b">
+<meta name="description" content="编辑头马会议议程，自动计算时间，实时预览并离线导出 A4 PDF。">
+<title>Agenda Studio · 头马时间表</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%238c263b'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='28' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="./"><span class="brand-mark">a<span>·</span></span><span>Agenda Studio<small>头马时间表制作工具</small></span></a>
+ <a class="site-switch" href="../" title="返回「即兴两分钟」练习页"><span aria-hidden="true">←</span> 即兴两分钟</a>
+ <div class="top-actions"><span id="save-status" class="save-status" role="status">本地草稿</span><button id="backup" class="button quiet">备份</button><button id="import" class="button quiet">导入</button><button id="export" class="button primary"><span aria-hidden="true">↓</span> 下载 PDF</button></div>
+</header>
+<main>
+ <div class="intro"><div><div class="eyebrow">A GOOD MEETING STARTS WITH A PLAN</div><h1>把每一分钟，安排妥当<span>。</span></h1><p>从第一声问候，到最后一次掌声。制作属于你们的会议议程。</p></div><div class="edition">THE MEETING DESK<span>01 / 议程工作台</span></div></div>
+ <div class="workspace">
+  <section class="editor" aria-label="议程编辑器">
+   <nav class="tabs" aria-label="编辑分类"><button class="tab active" data-panel="meeting" aria-pressed="true"><span>01</span> 会议信息</button><button class="tab" data-panel="agenda" aria-pressed="false"><span>02</span> 议程安排</button><button class="tab" data-panel="club" aria-pressed="false"><span>03</span> 俱乐部与素材</button></nav>
+   <div id="editor-content" class="editor-content"></div>
+   <div class="editor-footer"><span class="privacy-dot"></span>内容仅保存在当前浏览器<button id="reset" class="text-button">恢复示例</button></div>
+  </section>
+  <section class="preview-section" aria-label="时间表实时预览">
+   <div class="preview-toolbar"><div class="preview-label"><span class="live-dot"></span> 实时预览 <span class="paper-tag">A4 竖版</span></div><div class="preview-options"><button id="zoom-out" aria-label="缩小预览">−</button><span id="zoom-label">自适应</span><button id="zoom-in" aria-label="放大预览">＋</button></div></div>
+   <div class="summary" id="summary" aria-live="polite"></div>
+   <div id="preview-scroll" class="preview-scroll"><div id="pages" class="pages" aria-label="A4 议程页面"></div></div>
+   <div class="preview-footer"><span id="page-count">1 页</span><span>参考版式 · 酒红表头 / 双栏布局 / 计时规则</span></div>
+  </section>
+ </div>
+ <footer class="site-footer"><span>MADE FOR EVERY VOICE.</span><span>编辑 · 预览 · 带着好议程出发</span></footer>
+</main>
+<input id="json-file" type="file" accept=".json,application/json" hidden>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm-dialog"><h2>恢复示例议程？</h2><p>当前内容将替换为示例。建议先点击「备份」保存一份。</p><div class="dialog-actions"><button id="cancel-reset" class="button">取消</button><button id="confirm-reset" class="button primary">恢复示例</button></div></dialog>
+<noscript>请启用 JavaScript 以编辑并生成时间表。</noscript>
+<script>
+ // 分享链接带 sharecode，站内跳转要保持同一份授权参数
+ (function () {
+  var search = location.search;
+  if (!search) return;
+  document.querySelectorAll('a[href]').forEach(function (link) {
+   var href = link.getAttribute('href');
+   if (!href || href.charAt(0) === '#' || link.target === '_blank' || /^(https?:|mailto:|tel:)/i.test(href)) return;
+   var url = new URL(href, location.href);
+   if (url.origin !== location.origin) return;
+   url.search = search;
+   link.setAttribute('href', url.href);
+  });
+ })();
+</script>
+</body></html>

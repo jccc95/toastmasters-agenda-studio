@@ -1,0 +1,10 @@
+# User-created meeting data and exports
+/meetings/
+/output/
+/assets/
+
+# Generated standalone site
+/dist/
+
+# Local OS/editor files
+.DS_Store
