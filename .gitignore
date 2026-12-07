@@ -1,7 +1,9 @@
 # User-created meeting data and exports
 /meetings/
 /output/
-/assets/
+/assets/*
+!/assets/
+!/assets/toastmasters-logo@2x.png
 
 # Generated standalone site
 /dist/
