@@ -2,6 +2,8 @@
 
 用浏览器编辑头马会议议程，自动排定时间、预览 A4 版式，并离线导出 PDF。项目使用原生 HTML、CSS 和 JavaScript，无运行时依赖。
 
+**在线 Demo：[打开 Agenda Studio](https://jccc95.github.io/toastmasters-agenda-studio/)**
+
 ## 功能
 
 - 编辑会议信息、环节、分组、负责人和时长
